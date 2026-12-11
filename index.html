@@ -24,6 +24,8 @@
   .level .d { font-size:.72rem; color:var(--dim); margin-top:2px; }
   .verdict { background:var(--panel); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:8px; padding:10px 12px; margin-bottom:12px; font-size:.9rem; }
   .verdict strong { display:block; margin-bottom:4px; }
+  .verdict .plain { display:block; font-size:1.05rem; font-weight:600; line-height:1.35; margin-bottom:6px; }
+  .verdict .detail { color:var(--dim); font-size:.85rem; }
   table { width:100%; border-collapse:collapse; font-size:.78rem; }
   th, td { padding:6px 8px; text-align:right; border:1px solid var(--border); }
   th { background:var(--panel); position:sticky; top:0; }
@@ -114,7 +116,9 @@ function render() {
   const s = DATA.tickers[TICKER];
   // Verdict
   const v = document.getElementById('verdict');
-  v.innerHTML = '<strong>' + s.verdict.label + '</strong>' + s.verdict.detail;
+  v.innerHTML = (s.verdict.plain ? '<span class="plain">' + s.verdict.plain + '</span>' : '')
+    + '<strong>' + s.verdict.label + '</strong>'
+    + '<span class="detail">' + s.verdict.detail + '</span>';
   // Placeholder tickers: levels + grid hidden
   const lv = document.getElementById('levels');
   const grid = document.getElementById('grid');
